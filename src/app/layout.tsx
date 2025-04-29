@@ -19,7 +19,7 @@ export default function RootLayout({
     <StoryblokProvider>
       <html lang="en" suppressHydrationWarning>
         <body
-          className={`antialiased flex flex-col justify-between gap-12 ${quicksand.variable} ${spartan.variable} ${merriweather.variable}`}
+          className={`antialiased flex flex-col items-center justify-between gap-6 md:gap-9 lg:gap-12 ${quicksand.variable} ${spartan.variable} ${merriweather.variable}`}
         >
           {children}
         </body>

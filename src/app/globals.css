@@ -8,6 +8,22 @@
   --color-bg: #edf1f0;
   --color-primary: #4dbae7;
   --color-secondary: #0e4f6a;
+
+  --color-text: #171717;
+  --color-text-secondary: #4aafd9;
+  --color-text-tertiary: #dadada;
+}
+
+.text-title {
+  @apply font-quicksand font-semibold text-text-secondary text-base md:text-lg lg:text-xl tracking-widest;
+}
+
+.text-headline {
+  @apply font-quicksand font-bold text-xl md:text-2xl lg:text-3xl;
+}
+
+.text-content {
+  @apply font-spartan text-base md:text-lg;
 }
 
 body {

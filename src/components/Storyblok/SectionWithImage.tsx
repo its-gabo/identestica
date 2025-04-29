@@ -1,0 +1,87 @@
+import Image from "next/image";
+import { storyblokEditable } from "@storyblok/react";
+
+import { Icon } from "@/components";
+
+import { LucideIconNameType } from "@/types";
+
+interface ISectionWithImageProps {
+  blok: {
+    title: string;
+    iconName: LucideIconNameType;
+    headline: string;
+    content: string;
+    imagePosition: "left" | "right";
+    image: {
+      filename: string;
+      alt: string;
+    };
+    imageToBg: boolean;
+  };
+}
+
+export default function SectionWithImage({ blok }: ISectionWithImageProps) {
+  const {
+    title,
+    headline,
+    content,
+    imagePosition,
+    image: { filename: imageUrl, alt: imageAlt },
+    iconName,
+    imageToBg,
+  } = blok;
+
+  return (
+    <section
+      className={`flex ${
+        imagePosition == "left" && "flex-row-reverse"
+      } mx-6 md:mx-9 lg:mx-12 mb-15 justify-between max-w-[1504px] rounded-3xl bg-white overflow-hidden relative`}
+      {...storyblokEditable(blok)}
+    >
+      <div className="md:w-[70%] lg:w-[65%] p-6 md:p-9 lg:p-12 flex flex-col gap-4 z-20">
+        <h4 className="text-title">{title}</h4>
+        <div className="flex gap-2 items-center mb-4">
+          <Icon
+            iconName={iconName}
+            strokeWidth={2}
+            size={24}
+            className={`${imageToBg ? "text-white md:text-text" : "text-text"}`}
+          />
+          <h3
+            className={`text-headline ${
+              imageToBg && "text-white md:text-text"
+            }`}
+          >
+            {headline}
+          </h3>
+        </div>
+        <p className={`text-content ${imageToBg && "text-white md:text-text"}`}>
+          {content}
+        </p>
+      </div>
+
+      <div
+        className={`md:w-[30%] lg:w-[35%] ${
+          imageToBg
+            ? `md:relative absolute w-full h-full md:h-auto inset-0`
+            : `hidden md:block relative w-full`
+        }`}
+      >
+        <Image
+          className="select-none object-cover h-full w-full z-0"
+          src={imageUrl}
+          alt={imageAlt}
+          width={1000}
+          height={1000}
+        />
+        <div
+          className={`${
+            imageToBg
+              ? `md:inset-0 md:absolute content-[''] -translate-y-full md:translate-0 bg-gradient-to-l from-black/50 to-black/70 md:from-black/20 md:to-black/20 z-10 md:w-full h-full`
+              : `inset-0 absolute content-[''] bg-black/20 z-10 w-full h-full`
+          }`}
+        ></div>
+      </div>
+    </section>
+  );
+}

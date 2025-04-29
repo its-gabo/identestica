@@ -25,7 +25,7 @@ export default function Hero({ blok }: IHeroProps) {
 
   return (
     <section
-      className="h-[75vh] relative flex items-end justify-center bg-black/50"
+      className="h-[75vh] w-full relative flex items-end justify-center bg-black/50"
       {...storyblokEditable(blok)}
     >
       <div className="absolute inset-0">
@@ -36,14 +36,14 @@ export default function Hero({ blok }: IHeroProps) {
           layout="fill"
           objectFit="cover"
         />
-        <div className="absolute content-[''] bg-black/40 z-10 w-full h-full"></div>
+        <div className="absolute content-[''] bg-black/50 z-10 w-full h-full"></div>
       </div>
       <div className="flex items-end justify-between p-6 gap-6 md:p-9 lg:p-12 w-full max-w-[1600px]">
         <div className="z-20 text-white">
-          <h3 className="font-quicksand text-base lg:text-xl md:text-lg mb-6 tracking-widest">
+          <h4 className="font-quicksand font-semibold text-primary text-base lg:text-xl md:text-lg mb-8 tracking-widest">
             {title}
-          </h3>
-          <h1 className="font-merriweather text-2xl lg:text-6xl md:text-4xl font-bold ">
+          </h4>
+          <h1 className="font-merriweather text-2xl lg:text-6xl md:text-4xl font-extrabold ">
             {headline}
           </h1>
           <h2 className="font-quicksand text-lg lg:text-3xl md:text-xl font-medium">
