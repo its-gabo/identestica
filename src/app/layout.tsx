@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 
+import { Navigation } from "@/components";
 import { StoryblokProvider } from "@/providers";
 
 import "./globals.css";
@@ -19,8 +20,9 @@ export default function RootLayout({
     <StoryblokProvider>
       <html lang="en" suppressHydrationWarning>
         <body
-          className={`antialiased flex flex-col items-center justify-between gap-6 md:gap-9 lg:gap-12 ${quicksand.variable} ${spartan.variable} ${merriweather.variable}`}
+          className={`antialiased relative flex flex-col items-center justify-between gap-6 md:gap-9 lg:gap-12 ${quicksand.variable} ${spartan.variable} ${merriweather.variable}`}
         >
+          <Navigation />
           {children}
         </body>
       </html>
