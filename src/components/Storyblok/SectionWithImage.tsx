@@ -35,7 +35,7 @@ export default function SectionWithImage({ blok }: ISectionWithImageProps) {
     <section
       className={`flex ${
         imagePosition == "left" && "flex-row-reverse"
-      } mx-6 md:mx-9 lg:mx-12 mb-15 justify-between max-w-[1504px] rounded-3xl bg-white overflow-hidden relative`}
+      } mx-6 md:mx-9 lg:mx-12 justify-between max-w-[1504px] rounded-3xl bg-white overflow-hidden relative`}
       {...storyblokEditable(blok)}
     >
       <div className="md:w-[70%] lg:w-[65%] p-6 md:p-9 lg:p-12 flex flex-col gap-4 z-20">
