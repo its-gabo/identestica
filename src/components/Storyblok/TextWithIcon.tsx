@@ -32,7 +32,7 @@ export default function TexWithIcon({ blok }: ITexWithIconProps) {
           className="text-primary lg:w-9 lg:h-9 h-7 w-7"
         />
       )}
-      {image && (
+      {image?.filename && (
         <Image
           src={image.filename}
           alt={image.alt}

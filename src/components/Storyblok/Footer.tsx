@@ -32,7 +32,7 @@ export default function Footer({ blok }: IFooterProps) {
 
   return (
     <section
-      className="w-full flex justify-center items-center overflow-hidden relative"
+      className="w-full flex justify-center items-center relative"
       {...storyblokEditable(blok)}
     >
       {bgColor === "half" && (
@@ -43,7 +43,7 @@ export default function Footer({ blok }: IFooterProps) {
         <div className="absolute z-20 w-full left-0 -top-12 content-[''] bg-secondary bg-color-full"></div>
       )}
 
-      <div className="w-full h-full max-w-[1504px] bg-white rounded-3xl z-30 overflow-hidden  mb-6 md:mb-9 lg:mb-12  mx-6 md:mx-9 lg:mx-12 p-6 md:p-9 lg:p-12">
+      <div className="w-full h-full max-w-[1504px] bg-white rounded-3xl z-30 overflow-hidden mx-6 md:mx-9 lg:mx-12 p-6 md:p-9 lg:p-12">
         <div className="flex flex-col md:flex-row justify-between items-center gap-4">
           <Image
             className="aspect-auto max-h-[30px] mb-5 md:mb-0"
