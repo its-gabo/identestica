@@ -17,6 +17,7 @@ interface ISectionWithImageProps {
       alt: string;
     };
     imageToBg: boolean;
+    isInside: boolean;
   };
 }
 
@@ -29,24 +30,29 @@ export default function SectionWithImage({ blok }: ISectionWithImageProps) {
     image: { filename: imageUrl, alt: imageAlt },
     iconName,
     imageToBg,
+    isInside,
   } = blok;
 
   return (
     <section
-      className={`flex ${
-        imagePosition == "left" && "flex-row-reverse"
-      } mx-6 md:mx-9 lg:mx-12 justify-between max-w-[1504px] rounded-3xl bg-white overflow-hidden relative`}
+      className={`flex ${imagePosition == "left" && "flex-row-reverse"} ${
+        !isInside && "mx-6 md:mx-9 lg:mx-12"
+      } justify-between max-w-[1504px] rounded-3xl bg-white overflow-hidden relative`}
       {...storyblokEditable(blok)}
     >
       <div className="md:w-[70%] lg:w-[65%] p-6 md:p-9 lg:p-12 flex flex-col gap-4 z-20">
-        <h4 className="text-title">{title}</h4>
+        {title && <h4 className="text-title">{title}</h4>}
         <div className="flex gap-2 items-center mb-4">
-          <Icon
-            iconName={iconName}
-            strokeWidth={2}
-            size={24}
-            className={`${imageToBg ? "text-white md:text-text" : "text-text"}`}
-          />
+          {iconName && (
+            <Icon
+              iconName={iconName}
+              strokeWidth={2}
+              size={24}
+              className={`${
+                imageToBg ? "text-white md:text-text" : "text-text"
+              }`}
+            />
+          )}
           <h3
             className={`text-headline ${
               imageToBg && "text-white md:text-text"

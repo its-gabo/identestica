@@ -5,6 +5,9 @@ import {
   SectionWithImage,
   TexWithIcon,
   SectionWithBackgroundImage,
+  SectionWithButton,
+  ImageAsSection,
+  SectionWithSubSection,
 } from "@/components/Storyblok";
 
 export const components = {
@@ -14,4 +17,7 @@ export const components = {
   sectionWithColumns: SectionWithColumns,
   textWithIcon: TexWithIcon,
   sectionWithBackgroundImage: SectionWithBackgroundImage,
+  sectionWithButton: SectionWithButton,
+  imageAsSection: ImageAsSection,
+  sectionWithSubSection: SectionWithSubSection,
 };

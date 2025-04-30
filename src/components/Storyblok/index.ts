@@ -4,6 +4,9 @@ import SectionWithImage from "./SectionWithImage";
 import SectionWithColumns from "./SectionWithColumns";
 import TexWithIcon from "./TextWithIcon";
 import SectionWithBackgroundImage from "./SectionWithBackgroundImage";
+import SectionWithButton from "./SectionWithButton";
+import ImageAsSection from "./ImageAsSection";
+import SectionWithSubSection from "./SectionWithSubSection";
 
 export {
   Hero,
@@ -12,4 +15,7 @@ export {
   SectionWithColumns,
   TexWithIcon,
   SectionWithBackgroundImage,
+  SectionWithButton,
+  ImageAsSection,
+  SectionWithSubSection,
 };

@@ -1,0 +1,48 @@
+import { SbBlokData, storyblokEditable } from "@storyblok/react";
+import { StoryblokServerComponent } from "@storyblok/react/rsc";
+
+interface ISectionWithSubSectionProps {
+  blok: {
+    sectionBefore: SbBlokData[];
+    columnCount: number;
+    columnContent: SbBlokData[];
+  };
+}
+
+export default function SectionWithSubSection({
+  blok,
+}: ISectionWithSubSectionProps) {
+  const { sectionBefore, columnCount, columnContent } = blok;
+
+  const columnClass =
+    {
+      1: "grid-cols-1",
+      2: "grid-cols-1 md:grid-cols-2",
+      3: "grid-cols-1 md:grid-cols-2 lg:grid-cols-3",
+      4: "grid-cols-1 md:grid-cols-2 lg:grid-cols-4",
+    }[columnCount] || "grid-cols-1";
+
+  return (
+    <section
+      className="w-full flex justify-center items-center overflow-hidden relative"
+      {...storyblokEditable(blok)}
+    >
+      <div className="w-full flex flex-col gap-6 max-w-[1504px] z-30">
+        {sectionBefore[0] && (
+          <StoryblokServerComponent
+            key={sectionBefore[0]._uid}
+            blok={sectionBefore[0]}
+          />
+        )}
+        <div className={`grid ${columnClass} gap-6 mx-6 md:mx-9 lg:mx-12`}>
+          {columnContent.map((blok) => (
+            <StoryblokServerComponent
+              key={blok._uid}
+              blok={{ ...blok, isInside: true }}
+            />
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}

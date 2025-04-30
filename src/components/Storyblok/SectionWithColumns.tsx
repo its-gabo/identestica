@@ -13,12 +13,20 @@ interface ISectionWithColumnsProps {
     columnCount: number;
     columnElements: SbBlokData[];
     bgColor: "half" | "white" | "blue";
+    isInside: boolean;
   };
 }
 
 export default function SectionWithColumns({ blok }: ISectionWithColumnsProps) {
-  const { title, headline, iconName, columnCount, columnElements, bgColor } =
-    blok;
+  const {
+    title,
+    headline,
+    iconName,
+    columnCount,
+    columnElements,
+    bgColor,
+    isInside,
+  } = blok;
 
   const columnClass =
     {
@@ -40,7 +48,11 @@ export default function SectionWithColumns({ blok }: ISectionWithColumnsProps) {
       {bgColor === "blue" && (
         <div className="absolute z-20 w-full left-0 -top-12 content-[''] bg-secondary bg-color-full"></div>
       )}
-      <div className="w-full max-w-[1504px] mx-6 md:mx-9 lg:mx-12 p-6 md:p-9 lg:p-12 flex flex-col gap-4 bg-white rounded-3xl z-30">
+      <div
+        className={`w-full max-w-[1504px] ${
+          !isInside && "mx-6 md:mx-9 lg:mx-12"
+        } p-6 md:p-9 lg:p-12 flex flex-col gap-4 bg-white rounded-3xl z-30`}
+      >
         <h4 className="text-title text-center">{title}</h4>
         <div className="flex gap-2 items-center mb-4 justify-center">
           <Icon
