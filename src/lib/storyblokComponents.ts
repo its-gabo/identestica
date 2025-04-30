@@ -8,6 +8,7 @@ import {
   SectionWithButton,
   ImageAsSection,
   SectionWithSubSection,
+  Footer,
 } from "@/components/Storyblok";
 
 export const components = {
@@ -20,4 +21,5 @@ export const components = {
   sectionWithButton: SectionWithButton,
   imageAsSection: ImageAsSection,
   sectionWithSubSection: SectionWithSubSection,
+  footer: Footer,
 };
