@@ -7,8 +7,9 @@ import "./globals.css";
 import { merriweather, quicksand, spartan } from "@/fonts";
 
 export const metadata: Metadata = {
-  title: "Identestica",
-  description: "Identestica landing page",
+  title: "Identestica | Twój partner w protetyce",
+  description:
+    "Specjalistyczna pracownia protetyczna oferująca najwyższej jakości usługi dentystyczne i protetyczne. Twój zaufany partner w drodze do pięknego uśmiechu.",
 };
 
 export default function RootLayout({

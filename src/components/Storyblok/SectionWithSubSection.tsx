@@ -6,13 +6,14 @@ interface ISectionWithSubSectionProps {
     sectionBefore: SbBlokData[];
     columnCount: number;
     columnContent: SbBlokData[];
+    bgColor: "half" | "blue" | "white";
   };
 }
 
 export default function SectionWithSubSection({
   blok,
 }: ISectionWithSubSectionProps) {
-  const { sectionBefore, columnCount, columnContent } = blok;
+  const { sectionBefore, columnCount, columnContent, bgColor } = blok;
 
   const columnClass =
     {
@@ -27,6 +28,14 @@ export default function SectionWithSubSection({
       className="w-full flex justify-center items-center overflow-hidden relative"
       {...storyblokEditable(blok)}
     >
+      {bgColor === "half" && (
+        <div className="absolute z-20 w-full left-0 top-1/2 content-[''] bg-secondary bg-color-half"></div>
+      )}
+
+      {bgColor === "blue" && (
+        <div className="absolute z-20 w-full left-0 -top-12 content-[''] bg-secondary bg-color-full"></div>
+      )}
+
       <div className="w-full flex flex-col gap-6 max-w-[1504px] z-30">
         {sectionBefore[0] && (
           <StoryblokServerComponent
