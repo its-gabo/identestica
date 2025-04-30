@@ -26,6 +26,14 @@
   @apply font-spartan text-base md:text-lg;
 }
 
+.bg-color-half {
+  height: calc(50% + 48px);
+}
+
+.bg-color-full {
+  height: calc(100% + 96px);
+}
+
 body {
   background-color: var(--color-bg);
   scroll-behavior: smooth;

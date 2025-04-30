@@ -12,11 +12,13 @@ interface ISectionWithColumnsProps {
     headline: string;
     columnCount: number;
     columnElements: SbBlokData[];
+    bgColor: "half" | "white" | "blue";
   };
 }
 
 export default function SectionWithColumns({ blok }: ISectionWithColumnsProps) {
-  const { title, headline, iconName, columnCount, columnElements } = blok;
+  const { title, headline, iconName, columnCount, columnElements, bgColor } =
+    blok;
 
   const columnClass =
     {
@@ -28,10 +30,17 @@ export default function SectionWithColumns({ blok }: ISectionWithColumnsProps) {
 
   return (
     <section
-      className="w-full flex justify-center overflow-hidden relative"
+      className="w-full flex justify-center relative"
       {...storyblokEditable(blok)}
     >
-      <div className="w-full max-w-[1504px] mx-6 md:mx-9 lg:mx-12 p-6 md:p-9 lg:p-12 flex flex-col gap-4 bg-white rounded-3xl">
+      {bgColor === "half" && (
+        <div className="absolute z-20 w-full left-0 top-1/2 content-[''] bg-secondary bg-color-half"></div>
+      )}
+
+      {bgColor === "blue" && (
+        <div className="absolute z-20 w-full left-0 -top-12 content-[''] bg-secondary bg-color-full"></div>
+      )}
+      <div className="w-full max-w-[1504px] mx-6 md:mx-9 lg:mx-12 p-6 md:p-9 lg:p-12 flex flex-col gap-4 bg-white rounded-3xl z-30">
         <h4 className="text-title text-center">{title}</h4>
         <div className="flex gap-2 items-center mb-4 justify-center">
           <Icon
