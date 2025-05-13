@@ -20,7 +20,7 @@ interface ImageSliderProps {
 export default function ImageSlider({ blok }: ImageSliderProps) {
     const [ref] = useKeenSlider<HTMLDivElement>({
         slides: {
-          perView: 2,
+          perView: 2.5,
           spacing: 15,
         },
         mode: "snap",
@@ -36,7 +36,7 @@ export default function ImageSlider({ blok }: ImageSliderProps) {
         <div
             className="w-[calc(100%-3rem)] md:w-[calc(100%-4.5rem)] lg:w-[calc(100%-6rem)] max-w-[1504px] mx-auto p-6 md:p-9 lg:p-12 bg-white rounded-3xl flex flex-col"
         >
-            <div className="mb-6">
+            <div className={`${(blok.title || blok.subtitle) && 'mb-6 md:mb-9 lg:mb-12'}`}>
                 {blok.title && (
                     <h2 className="text-headline">{blok.title}</h2>
                 )}
@@ -48,7 +48,7 @@ export default function ImageSlider({ blok }: ImageSliderProps) {
                     {blok.images.map((image, index) => (
                         <div 
                             key={index} 
-                            className="keen-slider__slide"
+                            className="keen-slider__slide max-h-[300px]"
                         >
                             <Image
                                 src={image.filename}
