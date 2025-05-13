@@ -8,6 +8,7 @@ import SectionWithButton from "./SectionWithButton";
 import ImageAsSection from "./ImageAsSection";
 import SectionWithSubSection from "./SectionWithSubSection";
 import Footer from "./Footer";
+import ImageSlider from "./ImageSlider";
 
 export {
   Hero,
@@ -18,6 +19,7 @@ export {
   SectionWithBackgroundImage,
   SectionWithButton,
   ImageAsSection,
+  ImageSlider,
   SectionWithSubSection,
   Footer,
 };
