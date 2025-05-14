@@ -1,6 +1,6 @@
 export const dynamic = "force-dynamic";
 
-import { Page } from "@/components/Storyblok";
+import Page from "@/components/Storyblok/Page";
 
 export default function AboutUs() {
   return <Page slug="o-nas" />;
