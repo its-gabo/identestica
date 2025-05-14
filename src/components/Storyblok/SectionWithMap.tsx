@@ -104,7 +104,7 @@ export default function SectionWithMap({ blok }: ISectionWithMapProps) {
           )}
         </div>
         <div
-          className='w-full md:w-1/2 h-[300px]'
+          className='w-full md:w-1/2 min-h-[300px]'
           dangerouslySetInnerHTML={{ __html: map }}
         />
       </div>
