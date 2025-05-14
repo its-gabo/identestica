@@ -40,7 +40,7 @@ export default function SectionWithMap({ blok }: ISectionWithMapProps) {
         <div className="absolute z-20 w-full left-0 -top-12 content-[''] bg-secondary bg-color-full"></div>
       )}
       <div
-        className={`flex ${mapPosition == "left" && "flex-row-reverse"} w-[calc(100%-3rem)] md:w-[calc(100%-4.5rem)] lg:w-[calc(100%-6rem)] flex-col md:flex-row mx-auto justify-between max-w-[1504px] rounded-3xl  bg-white relative z-30 overflow-hidden max-h-[450px]`}
+        className={`flex ${mapPosition == "left" && "flex-row-reverse"} w-[calc(100%-3rem)] md:w-[calc(100%-4.5rem)] lg:w-[calc(100%-6rem)] flex-col md:flex-row mx-auto justify-between max-w-[1504px] rounded-3xl  bg-white relative z-30 overflow-hidden md:max-h-[450px]`}
         {...storyblokEditable(blok)}
       >
         <div className="w-full md:w-1/2 p-6 md:p-9 lg:p-12 flex flex-col gap-4 z-20">
@@ -104,7 +104,7 @@ export default function SectionWithMap({ blok }: ISectionWithMapProps) {
           )}
         </div>
         <div
-          className='w-full md:w-1/2'
+          className='w-full md:w-1/2 h-[300px]'
           dangerouslySetInnerHTML={{ __html: map }}
         />
       </div>
