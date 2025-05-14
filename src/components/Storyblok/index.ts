@@ -9,6 +9,7 @@ import ImageAsSection from "./ImageAsSection";
 import SectionWithSubSection from "./SectionWithSubSection";
 import Footer from "./Footer";
 import ImageSlider from "./ImageSlider";
+import SectionWithMap from "./SectionWithMap";
 
 export {
   Hero,
@@ -22,4 +23,5 @@ export {
   ImageSlider,
   SectionWithSubSection,
   Footer,
+  SectionWithMap
 };
