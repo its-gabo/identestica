@@ -12,6 +12,7 @@ import {
   ImageSlider,
   SectionWithMap,
   Contact,
+  Order,
 } from "@/components/Storyblok";
 
 export const components = {
@@ -28,4 +29,5 @@ export const components = {
   imageSlider: ImageSlider,
   sectionWithMap: SectionWithMap,
   contactForm: Contact,
+  orderForm: Order,
 };

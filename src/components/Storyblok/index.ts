@@ -11,6 +11,7 @@ import Footer from "./Footer";
 import ImageSlider from "./ImageSlider";
 import SectionWithMap from "./SectionWithMap";
 import Contact from "./Contact";
+import Order from "./Order";
 
 export {
   Hero,
@@ -26,4 +27,5 @@ export {
   Footer,
   SectionWithMap,
   Contact,
+  Order,
 };
