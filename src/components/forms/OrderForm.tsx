@@ -61,6 +61,42 @@ export default function OrderForm() {
     message: "",
   });
 
+  const [selectedFiles, setSelectedFiles] = useState<File[]>([]);
+
+  const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    if (e.target.files) {
+      const fileArray = Array.from(e.target.files);
+
+      const maxFiles = 5;
+      if (selectedFiles.length + fileArray.length > maxFiles) {
+        alert(
+          `Możesz wybrać maksymalnie ${maxFiles} plików. Obecnie masz już ${selectedFiles.length}.`
+        );
+        return;
+      }
+
+      // Sprawdzanie rozmiaru plików (80MB = 80 * 1024 * 1024 bajtów)
+      const maxFileSize = 80 * 1024 * 1024;
+      const validFiles = fileArray.filter((file) => {
+        if (file.size > maxFileSize) {
+          alert(`Plik "${file.name}" przekracza maksymalny rozmiar 80MB.`);
+          return false;
+        }
+        return true;
+      });
+
+      setSelectedFiles([...selectedFiles, ...validFiles]);
+    }
+  };
+
+  const handleRemoveFile = (index: number) => {
+    setSelectedFiles((prevFiles) => {
+      const newFiles = [...prevFiles];
+      newFiles.splice(index, 1);
+      return newFiles;
+    });
+  };
+
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
 
@@ -393,7 +429,6 @@ export default function OrderForm() {
         </div>
       </div>
 
-      {/* 3. Pliki do realizacji */}
       <div className="border-b pb-4 mb-2">
         <h3 className="text-lg font-bold mb-3">3. Pliki do realizacji</h3>
         <p className="mb-2">
@@ -401,23 +436,71 @@ export default function OrderForm() {
         </p>
         <div className="border-2 border-dashed border-gray-300 p-6 rounded-md text-center">
           <p className="text-gray-500">Format: STL</p>
-          <p className="text-gray-500">Maksymalna waga pojedynczego pliku:</p>
-          <p className="text-gray-500">Maksymalnie:</p>
+          <p className="text-gray-500">
+            Maksymalna waga pojedynczego pliku: 80MB
+          </p>
+          <p className="text-gray-500">Maksymalnie: 5 plików</p>
           <input
             type="file"
             className="hidden"
             id="of-file-upload"
             multiple
-            accept=".stl"
+            // accept=".stl"
+            onChange={handleFileChange}
           />
           <button
             type="button"
             onClick={() => document.getElementById("of-file-upload")?.click()}
-            className="mt-3 bg-gray-200 text-gray-700 py-1.5 px-3 rounded"
+            className="mt-3 bg-gray-200 text-gray-700 py-1.5 px-3 rounded hover:bg-gray-300 transition-colors"
           >
             Wybierz pliki
           </button>
         </div>
+
+        {/* Lista wybranych plików */}
+        {selectedFiles.length > 0 && (
+          <div className="mt-4">
+            <h4 className="font-semibold mb-2">Wybrane pliki:</h4>
+            <ul className="space-y-2">
+              {selectedFiles.map((file, index) => (
+                <li
+                  key={index}
+                  className="flex justify-between items-center bg-gray-50 p-2 rounded"
+                >
+                  <div className="flex items-center">
+                    <span className="text-primary font-medium">
+                      {file.name}
+                    </span>
+                    <span className="text-gray-500 text-sm ml-2">
+                      ({(file.size / 1024 / 1024).toFixed(2)} MB)
+                    </span>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => handleRemoveFile(index)}
+                    className="text-red-500 hover:text-red-700"
+                    title="Usuń plik"
+                  >
+                    <svg
+                      xmlns="http://www.w3.org/2000/svg"
+                      className="h-5 w-5"
+                      fill="none"
+                      viewBox="0 0 24 24"
+                      stroke="currentColor"
+                    >
+                      <path
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                        strokeWidth={2}
+                        d="M6 18L18 6M6 6l12 12"
+                      />
+                    </svg>
+                  </button>
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
       </div>
 
       <div className="border-b pb-4 mb-2">
