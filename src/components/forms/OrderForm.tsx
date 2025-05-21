@@ -152,6 +152,8 @@ export default function OrderForm() {
         preferredDate: "",
         billingInfo: "",
       });
+
+      setSelectedFiles([]);
     } catch (error) {
       console.error("Error submitting form:", error);
       setStatus({
