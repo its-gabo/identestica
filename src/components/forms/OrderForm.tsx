@@ -26,6 +26,22 @@ const orderFormSchema = z.object({
   preferredDate: z.string().optional(),
 
   billingInfo: z.string().optional(),
+
+  // Nowe pola
+  paymentMethod: z.enum(
+    ["Przelew 7 dni", "Za pobraniem", "Płatność przy odbiorze", "Inne"],
+    {
+      errorMap: () => ({ message: "Metoda płatności jest wymagana" }),
+    }
+  ),
+
+  termsAccepted: z.boolean().refine((val) => val === true, {
+    message: "Musisz zapoznać się z regulaminem świadczenia usług",
+  }),
+
+  dataProcessingAccepted: z.boolean().refine((val) => val === true, {
+    message: "Musisz wyrazić zgodę na przetwarzanie danych osobowych",
+  }),
 });
 
 type OrderFormData = z.infer<typeof orderFormSchema>;
@@ -47,6 +63,9 @@ export default function OrderForm() {
     preferredDate: "",
 
     billingInfo: "",
+    dataProcessingAccepted: false,
+    paymentMethod: "Przelew 7 dni",
+    termsAccepted: false,
   });
 
   const [errors, setErrors] = useState<
@@ -151,6 +170,9 @@ export default function OrderForm() {
         notes: "",
         preferredDate: "",
         billingInfo: "",
+        paymentMethod: "Przelew 7 dni",
+        termsAccepted: false,
+        dataProcessingAccepted: false,
       });
 
       setSelectedFiles([]);
@@ -546,6 +568,100 @@ export default function OrderForm() {
           />
           {errors.billingInfo && (
             <p className="text-red-500 text-sm mt-1">{errors.billingInfo}</p>
+          )}
+        </div>
+
+        {/* Dodane pole metody płatności */}
+        <div className="mb-3">
+          <label htmlFor="of-paymentMethod" className="block mb-2">
+            Metoda płatności:
+          </label>
+          <select
+            id="of-paymentMethod"
+            name="paymentMethod"
+            className={`w-full rounded-sm outline-1 px-3 py-1.5 outline-text focus:outline-primary focus:outline-2 ${
+              errors.paymentMethod ? "border-red-500" : ""
+            }`}
+            value={formData.paymentMethod}
+            onChange={handleChange}
+          >
+            <option value="Przelew 7 dni">Przelew 7 dni</option>
+            <option value="Za pobraniem">Za pobraniem</option>
+            <option value="Płatność przy odbiorze">
+              Płatność przy odbiorze
+            </option>
+            <option value="Inne">Inne</option>
+          </select>
+          {errors.paymentMethod && (
+            <p className="text-red-500 text-sm mt-1">{errors.paymentMethod}</p>
+          )}
+        </div>
+      </div>
+
+      {/* 6. Zgody i wysyłka */}
+      <div className="mb-4">
+        <h3 className="text-lg font-bold mb-3">6. Zgody i wysyłka</h3>
+
+        <div className="mb-3">
+          <div className="flex items-start gap-2">
+            <input
+              type="checkbox"
+              id="of-termsAccepted"
+              name="termsAccepted"
+              checked={formData.termsAccepted}
+              onChange={(e) => {
+                setFormData({
+                  ...formData,
+                  termsAccepted: e.target.checked,
+                });
+                if (errors.termsAccepted) {
+                  setErrors({
+                    ...errors,
+                    termsAccepted: undefined,
+                  });
+                }
+              }}
+              className={errors.termsAccepted ? "border-red-500" : ""}
+            />
+            <label htmlFor="of-termsAccepted" className="text-sm">
+              Zapoznałem/am się z regulaminem świadczenia usług
+            </label>
+          </div>
+          {errors.termsAccepted && (
+            <p className="text-red-500 text-sm mt-1">{errors.termsAccepted}</p>
+          )}
+        </div>
+
+        <div className="mb-3">
+          <div className="flex items-start gap-2">
+            <input
+              type="checkbox"
+              id="of-dataProcessingAccepted"
+              name="dataProcessingAccepted"
+              checked={formData.dataProcessingAccepted}
+              onChange={(e) => {
+                setFormData({
+                  ...formData,
+                  dataProcessingAccepted: e.target.checked,
+                });
+                if (errors.dataProcessingAccepted) {
+                  setErrors({
+                    ...errors,
+                    dataProcessingAccepted: undefined,
+                  });
+                }
+              }}
+              className={errors.dataProcessingAccepted ? "border-red-500" : ""}
+            />
+            <label htmlFor="of-dataProcessingAccepted" className="text-sm">
+              Wyrażam zgodę na przetwarzanie danych osobowych w celu realizacji
+              zlecenia
+            </label>
+          </div>
+          {errors.dataProcessingAccepted && (
+            <p className="text-red-500 text-sm mt-1">
+              {errors.dataProcessingAccepted}
+            </p>
           )}
         </div>
       </div>
