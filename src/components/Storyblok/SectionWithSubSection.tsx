@@ -25,7 +25,7 @@ export default function SectionWithSubSection({
 
   return (
     <section
-      className="w-full flex justify-center items-center overflow-hidden relative"
+      className="w-full flex justify-center items-center relative"
       {...storyblokEditable(blok)}
     >
       {bgColor === "half" && (
@@ -33,7 +33,7 @@ export default function SectionWithSubSection({
       )}
 
       {bgColor === "blue" && (
-        <div className="absolute z-20 w-full left-0 -top-12 content-[''] bg-secondary bg-color-full"></div>
+        <div className="absolute z-30 w-full left-0 -top-12 content-[''] bg-secondary bg-color-full"></div>
       )}
 
       <div className="w-full flex flex-col gap-6 max-w-[1504px] z-30">
