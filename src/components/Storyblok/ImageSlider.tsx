@@ -5,6 +5,8 @@ import Image from "next/image";
 
 import { useKeenSlider } from "keen-slider/react";
 import "keen-slider/keen-slider.min.css";
+import { LucideIconNameType } from "@/types";
+import Icon from "../Icon";
 
 interface ImageSliderProps {
   blok: {
@@ -13,6 +15,7 @@ interface ImageSliderProps {
     subtitle?: string;
     buttonText?: string;
     buttonLink?: string;
+    iconName: LucideIconNameType;
     images: {
       filename: string;
       alt: string;
@@ -58,8 +61,20 @@ export default function ImageSlider({ blok }: ImageSliderProps) {
             (blok.title || blok.subtitle) && "mb-6 md:mb-9"
           } flex flex-col lg:flex-row lg:items-end justify-between`}
         >
-          <div className="lg:max-w-[60%] mb-6 lg:mb-0">
-            {blok.title && <h2 className="text-headline mb-4">{blok.title}</h2>}
+          <div
+            className={`${blok.buttonText && "lg:max-w-[60%]"} mb-6 lg:mb-0`}
+          >
+            <div className="flex gap-2 items-center mb-4 w-full">
+              {blok.iconName && (
+                <Icon
+                  iconName={blok.iconName}
+                  strokeWidth={2}
+                  size={24}
+                  className="text-text"
+                />
+              )}
+              <h3 className="text-headline text-center">{blok.title}</h3>
+            </div>
             {blok.subtitle && <h3 className="text-content">{blok.subtitle}</h3>}
           </div>
           {blok.buttonText && blok.buttonLink && (
