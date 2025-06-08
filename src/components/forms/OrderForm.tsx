@@ -135,12 +135,26 @@ export default function OrderForm() {
     setStatus({ type: "loading", message: "Wysyłanie zamówienia..." });
 
     try {
+      // Użyj FormData zamiast JSON
+      const formDataToSend = new FormData();
+      
+      // Dodaj wszystkie pola formularza do FormData
+      Object.entries(formData).forEach(([key, value]) => {
+        formDataToSend.append(key, value.toString());
+      });
+      
+      // Dodaj pliki do FormData
+      selectedFiles.forEach((file, index) => {
+        formDataToSend.append(`file-${index}`, file);
+      });
+      
+      // Dodaj informację o liczbie plików
+      formDataToSend.append('fileCount', selectedFiles.length.toString());
+
       const response = await fetch("/api/order", {
         method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify(formData),
+        // Nie ustawiaj Content-Type - przeglądarka zrobi to automatycznie dla FormData
+        body: formDataToSend,
       });
 
       const data = await response.json();

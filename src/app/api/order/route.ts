@@ -1,23 +1,56 @@
 import { NextResponse } from "next/server";
 import nodemailer from "nodemailer";
+import { writeFile, unlink, rm } from "fs/promises";
+import { join } from "path";
+import { mkdir } from "fs/promises";
 
 export async function POST(request: Request) {
+  let uploadDir = "";
+
   try {
-    const body = await request.json();
-    const {
-      name,
-      contactPerson,
-      email,
-      phone,
-      nip,
-      workType,
-      material,
-      color,
-      quantity,
-      notes,
-      preferredDate,
-      billingInfo,
-    } = body;
+    // Użyj formData zamiast json
+    const formData = await request.formData();
+
+    // Pobierz dane formularza
+    const name = formData.get("name") as string;
+    const contactPerson = formData.get("contactPerson") as string;
+    const email = formData.get("email") as string;
+    const phone = formData.get("phone") as string;
+    const nip = formData.get("nip") as string;
+    const workType = formData.get("workType") as string;
+    const material = formData.get("material") as string;
+    const color = formData.get("color") as string;
+    const quantity = formData.get("quantity") as string;
+    const notes = formData.get("notes") as string;
+    const preferredDate = formData.get("preferredDate") as string;
+    const billingInfo = formData.get("billingInfo") as string;
+    const paymentMethod = formData.get("paymentMethod") as string;
+
+    // Pobierz liczbę plików
+    const fileCount = parseInt(formData.get("fileCount") as string) || 0;
+
+    // Przygotuj katalog tymczasowy dla plików
+    uploadDir = join(process.cwd(), "uploads", Date.now().toString());
+    await mkdir(uploadDir, { recursive: true });
+
+    // Zapisz pliki i przygotuj załączniki
+    const attachments = [];
+    const filePaths = [];
+
+    for (let i = 0; i < fileCount; i++) {
+      const file = formData.get(`file-${i}`) as File;
+      if (file) {
+        const buffer = Buffer.from(await file.arrayBuffer());
+        const filePath = join(uploadDir, file.name);
+        await writeFile(filePath, buffer);
+        filePaths.push(filePath);
+
+        attachments.push({
+          filename: file.name,
+          path: filePath,
+        });
+      }
+    }
 
     const transporter = nodemailer.createTransport({
       service: "gmail",
@@ -51,6 +84,12 @@ export async function POST(request: Request) {
         
         Dane do faktury:
         ${billingInfo || "Takie same jak dane zlecającego"}
+        
+        Metoda płatności:
+        ${paymentMethod}
+        
+        Załączniki:
+        ${attachments.map((a) => a.filename).join(", ") || "Brak załączników"}
       `,
       html: `
         <h2>Nowe zamówienie</h2>
@@ -82,14 +121,48 @@ export async function POST(request: Request) {
             ? billingInfo.replace(/\n/g, "<br>")
             : "Takie same jak dane zlecającego"
         }</p>
+        
+        <h3>Metoda płatności:</h3>
+        <p>${paymentMethod}</p>
+        
+        <h3>Załączniki:</h3>
+        <p>${
+          attachments.map((a) => a.filename).join("<br>") || "Brak załączników"
+        }</p>
       `,
+      attachments: attachments,
     };
 
     await transporter.sendMail(mailOptions);
 
+    // Usuń pliki po wysłaniu e-maila
+    for (const filePath of filePaths) {
+      await unlink(filePath).catch((err) =>
+        console.error(`Błąd podczas usuwania pliku ${filePath}:`, err)
+      );
+    }
+
+    // Usuń katalog tymczasowy
+    await rm(uploadDir, { recursive: true, force: true }).catch((err) =>
+      console.error(`Błąd podczas usuwania katalogu ${uploadDir}:`, err)
+    );
+
     return NextResponse.json({ success: true });
   } catch (error) {
     console.error("Error sending email:", error);
+
+    // Spróbuj usunąć katalog tymczasowy w przypadku błędu
+    if (uploadDir) {
+      try {
+        await rm(uploadDir, { recursive: true, force: true });
+      } catch (cleanupError) {
+        console.error(
+          `Błąd podczas czyszczenia katalogu ${uploadDir}:`,
+          cleanupError
+        );
+      }
+    }
+
     return NextResponse.json(
       { error: "Wystąpił błąd podczas wysyłania zamówienia" },
       { status: 500 }
