@@ -8,18 +8,23 @@ import { Menu, X, ChevronDown } from "lucide-react";
 
 export default function Navigation() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
-  const [isSubmenuOpen, setIsSubmenuOpen] = useState(false);
-  const submenuRef = useRef<HTMLDivElement>(null);
+  const [mobileSubmenuIndex, setMobileSubmenuIndex] = useState<number | null>(
+    null
+  );
+
+  const [desktopSubmenuIndex, setDesktopSubmenuIndex] = useState<number | null>(
+    null
+  );
+  const desktopSubmenuRef = useRef<HTMLDivElement>(null);
   const closeTimeoutRef = useRef<NodeJS.Timeout | null>(null);
 
-  // Zamykanie submenu po kliknięciu poza nim
   useEffect(() => {
     function handleClickOutside(event: MouseEvent) {
       if (
-        submenuRef.current &&
-        !submenuRef.current.contains(event.target as Node)
+        desktopSubmenuRef.current &&
+        !desktopSubmenuRef.current.contains(event.target as Node)
       ) {
-        setIsSubmenuOpen(false);
+        setDesktopSubmenuIndex(null);
       }
     }
 
@@ -29,22 +34,20 @@ export default function Navigation() {
     };
   }, []);
 
-  // Funkcje do obsługi hover z opóźnieniem
-  const handleMouseEnter = () => {
+  const handleDesktopMouseEnter = (index: number) => {
     if (closeTimeoutRef.current) {
       clearTimeout(closeTimeoutRef.current);
       closeTimeoutRef.current = null;
     }
-    setIsSubmenuOpen(true);
+    setDesktopSubmenuIndex(index);
   };
 
-  const handleMouseLeave = () => {
+  const handleDesktopMouseLeave = () => {
     closeTimeoutRef.current = setTimeout(() => {
-      setIsSubmenuOpen(false);
-    }, 300); // 300ms opóźnienia przed zamknięciem
+      setDesktopSubmenuIndex(null);
+    }, 300);
   };
 
-  // Czyszczenie timeout przy odmontowaniu komponentu
   useEffect(() => {
     return () => {
       if (closeTimeoutRef.current) {
@@ -70,6 +73,13 @@ export default function Navigation() {
     { href: "/zamowienie", label: "Zamów", isButton: true },
   ];
 
+  const handleMobileSubmenuItemClick = (e: React.MouseEvent, href: string) => {
+    e.stopPropagation(); // Prevent event bubbling
+    setMobileSubmenuIndex(null);
+    setIsMenuOpen(false);
+    window.location.href = href;
+  };
+
   return (
     <header className="w-full absolute mt-6 md:mt-9 lg:mt-12 z-40">
       <nav className="max-w-[1504px] mx-auto px-6 md:px-9 lg:px-12">
@@ -86,34 +96,39 @@ export default function Navigation() {
             </Link>
           </div>
 
+          {/* DESKTOP NAVIGATION */}
           <div className="flex-shrink-0 grow hidden md:flex justify-end items-center gap-[3%] lg:gap-[5%] pt-[14px] ">
-            {navLinks.map((link) => (
+            {navLinks.map((link, index) => (
               <div key={link.href} className="relative">
                 {link.hasSubmenu ? (
                   <div
-                    ref={submenuRef}
-                    onMouseEnter={handleMouseEnter}
-                    onMouseLeave={handleMouseLeave}
+                    ref={desktopSubmenuRef}
+                    onMouseEnter={() => handleDesktopMouseEnter(index)}
+                    onMouseLeave={handleDesktopMouseLeave}
                   >
                     <button
-                      onClick={() => setIsSubmenuOpen(!isSubmenuOpen)}
+                      onClick={() =>
+                        setDesktopSubmenuIndex(
+                          desktopSubmenuIndex === index ? null : index
+                        )
+                      }
                       className="font-quicksand text-white hover:text-primary transition-colors duration-200 flex items-center gap-1"
                     >
                       {link.label}
                       <ChevronDown size={16} />
                     </button>
-                    {isSubmenuOpen && (
+                    {desktopSubmenuIndex === index && (
                       <div
                         className="absolute top-full left-0 mt-2 bg-white rounded-md shadow-lg py-2 min-w-[180px] z-50"
-                        onMouseEnter={handleMouseEnter}
-                        onMouseLeave={handleMouseLeave}
+                        onMouseEnter={() => handleDesktopMouseEnter(index)}
+                        onMouseLeave={handleDesktopMouseLeave}
                       >
                         {link.submenuItems?.map((subItem) => (
                           <Link
                             key={subItem.href}
                             href={subItem.href}
                             className="block px-4 py-2 text-text hover:text-primary hover:bg-gray-50 transition-colors duration-200 font-quicksand"
-                            onClick={() => setIsSubmenuOpen(false)}
+                            onClick={() => setDesktopSubmenuIndex(null)}
                           >
                             {subItem.label}
                           </Link>
@@ -172,31 +187,33 @@ export default function Navigation() {
             </button>
           </div>
           <div className="flex flex-col gap-4 p-6">
-            {navLinks.map((link) => (
+            {navLinks.map((link, index) => (
               <div key={link.href}>
                 {link.hasSubmenu ? (
                   <div>
                     <button
-                      onClick={() => setIsSubmenuOpen(!isSubmenuOpen)}
+                      onClick={() =>
+                        setMobileSubmenuIndex(
+                          mobileSubmenuIndex === index ? null : index
+                        )
+                      }
                       className="text-text hover:text-primary transition-colors duration-200 font-quicksand flex items-center gap-1"
                     >
                       {link.label}
                       <ChevronDown size={16} />
                     </button>
-                    {isSubmenuOpen && (
+                    {mobileSubmenuIndex === index && (
                       <div className="ml-4 mt-2 flex flex-col gap-2">
                         {link.submenuItems?.map((subItem) => (
-                          <Link
+                          <button
                             key={subItem.href}
-                            href={subItem.href}
-                            className="text-text hover:text-primary transition-colors duration-200 font-quicksand"
-                            onClick={() => {
-                              setIsSubmenuOpen(false);
-                              setIsMenuOpen(false);
-                            }}
+                            className="text-left text-text hover:text-primary transition-colors duration-200 font-quicksand"
+                            onClick={(e) =>
+                              handleMobileSubmenuItemClick(e, subItem.href)
+                            }
                           >
                             {subItem.label}
-                          </Link>
+                          </button>
                         ))}
                       </div>
                     )}
