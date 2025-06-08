@@ -26,6 +26,23 @@ export async function POST(request: Request) {
     const billingInfo = formData.get("billingInfo") as string;
     const paymentMethod = formData.get("paymentMethod") as string;
 
+    const shippingMethod = formData.get("shippingMethod") as string;
+    const differentShippingAddress =
+      formData.get("differentShippingAddress") === "true";
+    const shippingAddress = formData.get("shippingAddress") as string;
+    const shippingCity = formData.get("shippingCity") as string;
+    const shippingPostalCode = formData.get("shippingPostalCode") as string;
+    const shippingContactPerson = formData.get(
+      "shippingContactPerson"
+    ) as string;
+    const shippingEmail = formData.get("shippingEmail") as string;
+    const shippingPhone = formData.get("shippingPhone") as string;
+
+    // Zgody
+    const termsAccepted = formData.get("termsAccepted") === "true";
+    const dataProcessingAccepted =
+      formData.get("dataProcessingAccepted") === "true";
+
     // Pobierz liczbę plików
     const fileCount = parseInt(formData.get("fileCount") as string) || 0;
 
@@ -88,6 +105,29 @@ export async function POST(request: Request) {
         Metoda płatności:
         ${paymentMethod}
         
+        Dane wysyłki:
+        Metoda wysyłki: ${shippingMethod}
+        ${
+          shippingMethod !== "Odbiór osobisty"
+            ? `
+        Adres wysyłki: ${shippingAddress || ""}
+        Miasto: ${shippingCity || ""}
+        Kod pocztowy: ${shippingPostalCode || ""}
+        ${
+          differentShippingAddress
+            ? `
+        Osoba do kontaktu: ${shippingContactPerson || ""}
+        Email: ${shippingEmail || ""}
+        Telefon: ${shippingPhone || ""}`
+            : ""
+        }`
+            : ""
+        }
+        
+        Zgody:
+        Akceptacja regulaminu: ${termsAccepted ? "Tak" : "Nie"}
+        Zgoda na przetwarzanie danych: ${dataProcessingAccepted ? "Tak" : "Nie"}
+        
         Załączniki:
         ${attachments.map((a) => a.filename).join(", ") || "Brak załączników"}
       `,
@@ -124,6 +164,35 @@ export async function POST(request: Request) {
         
         <h3>Metoda płatności:</h3>
         <p>${paymentMethod}</p>
+        
+        <h3>Dane wysyłki:</h3>
+        <p><strong>Metoda wysyłki:</strong> ${shippingMethod}</p>
+        ${
+          shippingMethod !== "Odbiór osobisty"
+            ? `
+        <p><strong>Adres wysyłki:</strong> ${shippingAddress || ""}</p>
+        <p><strong>Miasto:</strong> ${shippingCity || ""}</p>
+        <p><strong>Kod pocztowy:</strong> ${shippingPostalCode || ""}</p>
+        ${
+          differentShippingAddress
+            ? `
+        <p><strong>Osoba do kontaktu:</strong> ${
+          shippingContactPerson || ""
+        }</p>
+        <p><strong>Email:</strong> ${shippingEmail || ""}</p>
+        <p><strong>Telefon:</strong> ${shippingPhone || ""}</p>`
+            : ""
+        }`
+            : ""
+        }
+        
+        <h3>Zgody:</h3>
+        <p><strong>Akceptacja regulaminu:</strong> ${
+          termsAccepted ? "Tak" : "Nie"
+        }</p>
+        <p><strong>Zgoda na przetwarzanie danych:</strong> ${
+          dataProcessingAccepted ? "Tak" : "Nie"
+        }</p>
         
         <h3>Załączniki:</h3>
         <p>${
