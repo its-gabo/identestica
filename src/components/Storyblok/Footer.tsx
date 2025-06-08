@@ -25,7 +25,8 @@ export default function Footer({ blok }: IFooterProps) {
     { href: "/", label: "Strona główna" },
     { href: "/o-nas", label: "O nas" },
     { href: "/oferta", label: "Oferta" },
-    { href: "/realizacje", label: "Realizacje" },
+    { href: "/dla-stomatologa", label: "Dla stomatologa" },
+    { href: "/dla-technika", label: "Dla technika" },
     { href: "/kontakt", label: "Kontakt" },
     { href: "/zamowienie", label: "Zamów" },
   ];
