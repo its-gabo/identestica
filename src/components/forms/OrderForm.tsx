@@ -28,12 +28,9 @@ const orderFormSchema = z.object({
   billingInfo: z.string().optional(),
 
   // Nowe pola
-  paymentMethod: z.enum(
-    ["Przelew 7 dni", "Za pobraniem", "Płatność przy odbiorze", "Inne"],
-    {
-      errorMap: () => ({ message: "Metoda płatności jest wymagana" }),
-    }
-  ),
+  paymentMethod: z.enum(["Przelew", "Za pobraniem", "Płatność przy odbiorze"], {
+    errorMap: () => ({ message: "Metoda płatności jest wymagana" }),
+  }),
 
   termsAccepted: z.boolean().refine((val) => val === true, {
     message: "Musisz zapoznać się z regulaminem świadczenia usług",
@@ -64,7 +61,7 @@ export default function OrderForm() {
 
     billingInfo: "",
     dataProcessingAccepted: false,
-    paymentMethod: "Przelew 7 dni",
+    paymentMethod: "Przelew",
     termsAccepted: false,
   });
 
@@ -137,19 +134,19 @@ export default function OrderForm() {
     try {
       // Użyj FormData zamiast JSON
       const formDataToSend = new FormData();
-      
+
       // Dodaj wszystkie pola formularza do FormData
       Object.entries(formData).forEach(([key, value]) => {
         formDataToSend.append(key, value.toString());
       });
-      
+
       // Dodaj pliki do FormData
       selectedFiles.forEach((file, index) => {
         formDataToSend.append(`file-${index}`, file);
       });
-      
+
       // Dodaj informację o liczbie plików
-      formDataToSend.append('fileCount', selectedFiles.length.toString());
+      formDataToSend.append("fileCount", selectedFiles.length.toString());
 
       const response = await fetch("/api/order", {
         method: "POST",
@@ -184,7 +181,7 @@ export default function OrderForm() {
         notes: "",
         preferredDate: "",
         billingInfo: "",
-        paymentMethod: "Przelew 7 dni",
+        paymentMethod: "Przelew",
         termsAccepted: false,
         dataProcessingAccepted: false,
       });

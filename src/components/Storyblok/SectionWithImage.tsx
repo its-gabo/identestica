@@ -4,6 +4,7 @@ import { storyblokEditable } from "@storyblok/react";
 import { Icon } from "@/components";
 
 import { LucideIconNameType } from "@/types";
+import Link from "next/link";
 
 interface ISectionWithImageProps {
   blok: {
@@ -13,6 +14,8 @@ interface ISectionWithImageProps {
     headline: string;
     content: string;
     imagePosition: "left" | "right";
+    buttonText?: string;
+    buttonLink?: string;
     image: {
       filename: string;
       alt: string;
@@ -32,6 +35,8 @@ export default function SectionWithImage({ blok }: ISectionWithImageProps) {
     iconName,
     imageToBg,
     isInside,
+    buttonText,
+    buttonLink,
     bgColor,
   } = blok;
 
@@ -70,9 +75,19 @@ export default function SectionWithImage({ blok }: ISectionWithImageProps) {
               {headline}
             </h3>
           </div>
-          <p className={`text-content ${imageToBg && "text-white md:text-text"}`}>
+          <p
+            className={`text-content ${imageToBg && "text-white md:text-text"}`}
+          >
             {content}
           </p>
+
+          {buttonText && buttonLink && (
+            <Link href={buttonLink}>
+              <button className="bg-primary text-white px-6 py-3 rounded-xl text-content mt-4 cursor-pointer">
+                {buttonText}
+              </button>
+            </Link>
+          )}
         </div>
         <div
           className={`md:w-[30%] lg:w-[35%] ${

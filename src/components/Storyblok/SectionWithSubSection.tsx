@@ -36,7 +36,7 @@ export default function SectionWithSubSection({
         <div className="absolute z-30 w-full left-0 -top-12 content-[''] bg-secondary bg-color-full"></div>
       )}
 
-      <div className="w-full flex flex-col gap-6 max-w-[1504px] z-30">
+      <div className="w-full flex flex-col gap-6 md:gap-9 lg:gap-12 max-w-[1504px] z-30">
         {sectionBefore[0] && (
           <StoryblokServerComponent
             key={sectionBefore[0]._uid}

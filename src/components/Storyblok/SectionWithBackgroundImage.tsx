@@ -22,7 +22,7 @@ export default function SectionWithBackgroundImage({
 
   return (
     <section
-      className="w-full flex justify-center items-center py-20 overflow-hidden relative"
+      className="w-full flex justify-center items-center py-34 overflow-hidden relative"
       {...storyblokEditable(blok)}
     >
       <div className="absolute inset-0">
