@@ -62,7 +62,7 @@ export default function ImageSlider({ blok }: ImageSliderProps) {
           } flex flex-col lg:flex-row lg:items-end justify-between`}
         >
           <div
-            className={`${blok.buttonText && "lg:max-w-[60%]"} mb-6 lg:mb-0`}
+            className={`${blok.buttonText && "lg:max-w-[60%] mb-6"} lg:mb-0`}
           >
             <div className="flex gap-2 items-center mb-4 w-full">
               {blok.iconName && (
