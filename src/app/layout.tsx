@@ -10,6 +10,29 @@ export const metadata: Metadata = {
   title: "Identestica | Twój partner w protetyce",
   description:
     "Specjalistyczna pracownia protetyczna oferująca najwyższej jakości usługi dentystyczne i protetyczne. Twój zaufany partner w drodze do pięknego uśmiechu.",
+  keywords: [
+    "protetyka",
+    "dentystyka",
+    "pracownia protetyczna",
+    "usługi dentystyczne",
+    "protezy",
+  ],
+  authors: [{ name: "Identestica" }],
+  creator: "Identestica",
+  publisher: "Identestica",
+  openGraph: {
+    type: "website",
+    locale: "pl_PL",
+    url: "https://identestica.pl",
+    title: "Identestica | Twój partner w protetyce",
+    description:
+      "Specjalistyczna pracownia protetyczna oferująca najwyższej jakości usługi dentystyczne i protetyczne.",
+    siteName: "Identestica",
+  },
+  robots: {
+    index: true,
+    follow: true,
+  },
 };
 
 export default function RootLayout({
@@ -21,10 +44,12 @@ export default function RootLayout({
     <StoryblokProvider>
       <html lang="en" suppressHydrationWarning>
         <body
-          className={`antialiased relative flex flex-col items-center justify-between gap-6 md:gap-9 lg:gap-12 ${quicksand.variable} ${spartan.variable} ${merriweather.variable}`}
+          className={`antialiased  ${quicksand.variable} ${spartan.variable} ${merriweather.variable}`}
         >
           <Navigation />
-          {children}
+          <main className="relative flex flex-col items-center justify-between gap-6 md:gap-9 lg:gap-12">
+            {children}
+          </main>
         </body>
       </html>
     </StoryblokProvider>
