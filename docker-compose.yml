@@ -1,0 +1,17 @@
+services:
+  identestica:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        - NEXT_PUBLIC_STORYBLOK_API_TOKEN=${NEXT_PUBLIC_STORYBLOK_API_TOKEN}
+    ports:
+      - "3000:3000"
+    environment:
+      - NODE_ENV=production
+      - EMAIL_USER=${EMAIL_USER}
+      - EMAIL_APP_PASSWORD=${EMAIL_APP_PASSWORD}
+      - EMAIL_TO=${EMAIL_TO}
+    env_file:
+      - .env
+    restart: unless-stopped

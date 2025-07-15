@@ -2,5 +2,8 @@
 User-agent: *
 Allow: /
 
+# Host
+Host: https://identestica.vercel.app
+
 # Sitemaps
 Sitemap: https://identestica.vercel.app/sitemap.xml
