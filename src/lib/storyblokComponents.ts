@@ -13,6 +13,7 @@ import {
   SectionWithMap,
   Contact,
   Order,
+  Regulations,
 } from "@/components/Storyblok";
 
 export const components = {
@@ -30,4 +31,5 @@ export const components = {
   sectionWithMap: SectionWithMap,
   contactForm: Contact,
   orderForm: Order,
+  regulations: Regulations,
 };

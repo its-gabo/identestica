@@ -78,11 +78,17 @@ export default function Footer({ blok }: IFooterProps) {
             Copyright © {new Date().getFullYear()}, Identestica
           </p>
           <p className="text-text">
-            <Link href="" className="text-primary font-quicksand font-bold">
+            <Link
+              href="/polityka-prywatnosci"
+              className="text-primary font-quicksand font-bold"
+            >
               Polityka prywatności
             </Link>{" "}
             i{" "}
-            <Link href="" className="text-primary font-quicksand font-bold">
+            <Link
+              href="/regulamin"
+              className="text-primary font-quicksand font-bold"
+            >
               regulamin
             </Link>
           </p>

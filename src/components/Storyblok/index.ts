@@ -12,6 +12,7 @@ import ImageSlider from "./ImageSlider";
 import SectionWithMap from "./SectionWithMap";
 import Contact from "./Contact";
 import Order from "./Order";
+import Regulations from "./Regulations";
 
 export {
   Hero,
@@ -28,4 +29,5 @@ export {
   SectionWithMap,
   Contact,
   Order,
+  Regulations,
 };

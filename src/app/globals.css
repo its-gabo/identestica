@@ -38,3 +38,23 @@ body {
   background-color: var(--color-bg);
   scroll-behavior: smooth;
 }
+
+.regulations-content * {
+  @apply font-quicksand;
+}
+
+.regulations-content h4 {
+  @apply text-lg font-bold text-text-secondary mb-3;
+}
+
+.regulations-content h4:not(:first-child) {
+  @apply mt-6;
+}
+
+.regulations-content p {
+  @apply text-base text-text font-normal mb-2;
+}
+
+.regulations-content h2 {
+  @apply text-2xl font-bold text-text-secondary mb-5;
+}
