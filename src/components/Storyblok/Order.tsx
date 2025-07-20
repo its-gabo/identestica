@@ -1,4 +1,5 @@
-// import Image from "next/image";
+"use client";
+
 import { storyblokEditable } from "@storyblok/react";
 
 import { OrderForm } from "@/components/forms";

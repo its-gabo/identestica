@@ -1,3 +1,5 @@
+"use client";
+
 import { storyblokEditable } from "@storyblok/react";
 import { Icon } from "@/components";
 import { LucideIconNameType } from "@/types";

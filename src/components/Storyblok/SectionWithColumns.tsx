@@ -1,3 +1,5 @@
+"use client";
+
 import { SbBlokData, storyblokEditable } from "@storyblok/react";
 import { StoryblokServerComponent } from "@storyblok/react/rsc";
 
