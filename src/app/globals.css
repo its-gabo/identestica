@@ -58,3 +58,7 @@ body {
 .regulations-content h2 {
   @apply text-2xl font-bold text-text-secondary mb-5;
 }
+
+.section-content-text p:not(:last-child) {
+  @apply mb-4;
+}

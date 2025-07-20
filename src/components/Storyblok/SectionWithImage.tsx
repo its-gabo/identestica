@@ -1,5 +1,9 @@
 import Image from "next/image";
-import { storyblokEditable } from "@storyblok/react";
+import {
+  ISbRichtext,
+  renderRichText,
+  storyblokEditable,
+} from "@storyblok/react";
 
 import { Icon } from "@/components";
 
@@ -12,7 +16,7 @@ interface ISectionWithImageProps {
     title: string;
     iconName: LucideIconNameType;
     headline: string;
-    content: string;
+    content: ISbRichtext;
     imagePosition: "left" | "right";
     buttonText?: string;
     buttonLink?: string;
@@ -75,11 +79,12 @@ export default function SectionWithImage({ blok }: ISectionWithImageProps) {
               {headline}
             </h3>
           </div>
-          <p
-            className={`text-content ${imageToBg && "text-white md:text-text"}`}
-          >
-            {content}
-          </p>
+          <div
+            className={`text-content section-content-text ${
+              imageToBg && "text-white md:text-text"
+            }`}
+            dangerouslySetInnerHTML={{ __html: renderRichText(content) ?? "" }}
+          ></div>
 
           {buttonText && buttonLink && (
             <Link href={buttonLink}>
