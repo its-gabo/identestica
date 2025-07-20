@@ -4,9 +4,11 @@ import Link from "next/link";
 import Image from "next/image";
 
 import { useState, useRef, useEffect } from "react";
+import { usePathname } from "next/navigation";
 import { Menu, X, ChevronDown } from "lucide-react";
 
 export default function Navigation() {
+  const pathname = usePathname();
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [mobileSubmenuIndex, setMobileSubmenuIndex] = useState<number | null>(
     null
@@ -146,7 +148,11 @@ export default function Navigation() {
                 ) : (
                   <Link
                     href={link.href}
-                    className="font-quicksand text-white hover:text-primary transition-colors duration-200"
+                    className={`font-quicksand transition-colors duration-200 ${
+                      pathname === link.href
+                        ? "text-primary"
+                        : "text-white hover:text-primary"
+                    }`}
                   >
                     {link.label}
                   </Link>
@@ -229,7 +235,11 @@ export default function Navigation() {
                 ) : (
                   <Link
                     href={link.href}
-                    className="text-text hover:text-primary transition-colors duration-200 font-quicksand"
+                    className={`font-quicksand transition-colors duration-200 ${
+                      pathname === link.href
+                        ? "text-primary"
+                        : "text-text hover:text-primary"
+                    }`}
                     onClick={() => setIsMenuOpen(false)}
                   >
                     {link.label}
