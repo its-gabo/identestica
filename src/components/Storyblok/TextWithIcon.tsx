@@ -4,6 +4,7 @@ import { storyblokEditable } from "@storyblok/react";
 import { Icon } from "@/components";
 
 import { LucideIconNameType } from "@/types";
+import { motion } from "framer-motion";
 
 interface ITexWithIconProps {
   blok: {
@@ -21,9 +22,13 @@ export default function TexWithIcon({ blok }: ITexWithIconProps) {
   const { title, content, iconName, image } = blok;
 
   return (
-    <div
+    <motion.div
       className="flex flex-col gap-3 text-center items-center"
       {...storyblokEditable(blok)}
+      initial={{ scale: 0.8 }}
+      whileInView={{ scale: 1 }}
+      transition={{ duration: 0.5, ease: "easeOut" }}
+      viewport={{ once: true, amount: 0.7 }}
     >
       {iconName && (
         <Icon
@@ -47,6 +52,6 @@ export default function TexWithIcon({ blok }: ITexWithIconProps) {
         </h4>
       )}
       {content && <p className="font-spartan text-base">{content}</p>}
-    </div>
+    </motion.div>
   );
 }

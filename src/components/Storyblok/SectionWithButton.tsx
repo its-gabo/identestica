@@ -3,6 +3,7 @@ import Link from "next/link";
 import { storyblokEditable } from "@storyblok/react";
 import Icon from "../Icon";
 import { LucideIconNameType } from "@/types";
+import { motion } from "framer-motion";
 
 interface ISectionWithButtonProps {
   blok: {
@@ -19,9 +20,13 @@ export default function SectionWithButton({ blok }: ISectionWithButtonProps) {
   const { title, content, buttonLink, buttonText, isInside, iconName } = blok;
 
   return (
-    <section
+    <motion.section
       className="w-full flex justify-center items-center overflow-hidden relative "
       {...storyblokEditable(blok)}
+      initial={{ y: 100 }}
+      whileInView={{ y: 0 }}
+      transition={{ duration: 0.5, ease: "easeOut" }}
+      viewport={{ once: true, amount: 0.2 }}
     >
       <div
         className={`w-full h-full max-w-[1504px] ${
@@ -48,6 +53,6 @@ export default function SectionWithButton({ blok }: ISectionWithButtonProps) {
           </Link>
         )}
       </div>
-    </section>
+    </motion.section>
   );
 }

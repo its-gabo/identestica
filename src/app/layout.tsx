@@ -44,7 +44,7 @@ export default function RootLayout({
     <StoryblokProvider>
       <html lang="en" suppressHydrationWarning>
         <body
-          className={`antialiased  ${quicksand.variable} ${spartan.variable} ${merriweather.variable}`}
+          className={`antialiased  ${quicksand.variable} ${spartan.variable} ${merriweather.variable} overflow-x-hidden`}
         >
           <Navigation />
           <main className="relative flex flex-col items-center justify-between gap-6 md:gap-9 lg:gap-12">

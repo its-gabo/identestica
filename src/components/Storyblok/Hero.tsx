@@ -2,6 +2,7 @@ import Image from "next/image";
 
 import { storyblokEditable } from "@storyblok/react";
 import { CircleArrowDown } from "lucide-react";
+import { motion } from "framer-motion";
 
 interface IHeroProps {
   blok: {
@@ -24,9 +25,12 @@ export default function Hero({ blok }: IHeroProps) {
   } = blok;
 
   return (
-    <section
+    <motion.section
       className="h-[75vh] w-full relative flex items-end justify-center bg-black/50"
       {...storyblokEditable(blok)}
+      initial={{ opacity: 0.8 }}
+      animate={{ opacity: 1 }}
+      transition={{ duration: 0.6, ease: "easeOut" }}
     >
       <div className="absolute inset-0">
         <Image
@@ -56,6 +60,6 @@ export default function Hero({ blok }: IHeroProps) {
           strokeWidth={1}
         />
       </div>
-    </section>
+    </motion.section>
   );
 }

@@ -1,6 +1,7 @@
 import Image from "next/image";
 
 import { storyblokEditable } from "@storyblok/react";
+import { motion } from "framer-motion";
 
 interface IImageAsSectionProps {
   blok: {
@@ -30,7 +31,13 @@ export default function ImageAsSection({ blok }: IImageAsSectionProps) {
       {bgColor === "blue" && (
         <div className="absolute z-20 w-full left-0 -top-12 content-[''] bg-secondary bg-color-full"></div>
       )}
-      <div className="w-full h-full max-w-[1504px] max-h-[500px] bg-white rounded-3xl z-30 overflow-hidden">
+      <motion.div
+        className="w-full h-full max-w-[1504px] max-h-[500px] bg-white rounded-3xl z-30 overflow-hidden"
+        initial={{ y: 100 }}
+        whileInView={{ y: 0 }}
+        transition={{ duration: 0.5, ease: "easeOut" }}
+        viewport={{ once: true, amount: 0.2 }}
+      >
         <Image
           className="object-cover w-full h-full aspect-auto"
           src={filename}
@@ -38,7 +45,7 @@ export default function ImageAsSection({ blok }: IImageAsSectionProps) {
           height={1000}
           width={1000}
         />
-      </div>
+      </motion.div>
     </section>
   );
 }

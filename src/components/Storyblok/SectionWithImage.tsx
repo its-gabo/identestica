@@ -9,6 +9,7 @@ import { Icon } from "@/components";
 
 import { LucideIconNameType } from "@/types";
 import Link from "next/link";
+import { motion } from "framer-motion";
 
 interface ISectionWithImageProps {
   blok: {
@@ -52,11 +53,15 @@ export default function SectionWithImage({ blok }: ISectionWithImageProps) {
       {bgColor === "blue" && (
         <div className="absolute z-20 w-full left-0 -top-12 content-[''] bg-secondary bg-color-full"></div>
       )}
-      <div
+      <motion.div
         className={`flex ${imagePosition == "left" && "flex-row-reverse"} ${
           !isInside && "mx-6 md:mx-9 lg:mx-12"
         } justify-between max-w-[1504px] rounded-3xl  bg-white relative z-30 overflow-hidden`}
         {...storyblokEditable(blok)}
+        initial={{ left: imagePosition === "left" ? "-25%" : "25%" }}
+        whileInView={{ left: "0%" }}
+        transition={{ duration: 0.5, ease: "easeOut" }}
+        viewport={{ once: true, amount: 0.2 }}
       >
         <div className="md:w-[70%] lg:w-[65%] p-6 md:p-9 lg:p-12 flex flex-col gap-4 z-20">
           {title && <h4 className="text-title">{title}</h4>}
@@ -116,7 +121,7 @@ export default function SectionWithImage({ blok }: ISectionWithImageProps) {
             }`}
           ></div>
         </div>
-      </div>
+      </motion.div>
     </section>
   );
 }

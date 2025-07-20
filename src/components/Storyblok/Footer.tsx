@@ -4,6 +4,7 @@ import Image from "next/image";
 
 import { storyblokEditable } from "@storyblok/react";
 import Link from "next/link";
+import { motion } from "framer-motion";
 
 interface IFooterProps {
   blok: {
@@ -44,10 +45,14 @@ export default function Footer({ blok }: IFooterProps) {
         <div className="absolute z-20 w-full left-0 -top-12 content-[''] bg-secondary bg-color-full"></div>
       )}
 
-      <div
+      <motion.div
         className={`w-full h-full max-w-[1504px] ${
           bgColor === "white" && "mb-6 md:mb-9 lg:mb-12"
         } bg-white rounded-3xl z-30 overflow-hidden mx-6 md:mx-9 lg:mx-12 p-6 md:p-9 lg:p-12`}
+        initial={{ y: 100 }}
+        whileInView={{ y: 0 }}
+        transition={{ duration: 0.5, ease: "easeOut" }}
+        viewport={{ once: true, amount: 0.2 }}
       >
         <div className="flex flex-col md:flex-row justify-between items-center gap-4">
           <Image
@@ -93,7 +98,7 @@ export default function Footer({ blok }: IFooterProps) {
             </Link>
           </p>
         </div>
-      </div>
+      </motion.div>
     </section>
   );
 }

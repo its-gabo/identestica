@@ -2,6 +2,7 @@
 import { storyblokEditable } from "@storyblok/react";
 
 import { OrderForm } from "@/components/forms";
+import { motion } from "framer-motion";
 
 interface IOrderFormProps {
   blok: {
@@ -36,7 +37,13 @@ export default function Order({ blok }: IOrderFormProps) {
         <div className="absolute z-20 w-full left-0 -top-12 content-[''] bg-secondary bg-color-full"></div>
       )}
 
-      <div className="w-[calc(100%-3rem)] md:w-[calc(100%-4.5rem)] lg:w-[calc(100%-6rem)] max-w-[1504px] mx-auto bg-white rounded-3xl flex flex-row-reverse z-50 overflow-hidden">
+      <motion.div
+        className="w-[calc(100%-3rem)] md:w-[calc(100%-4.5rem)] lg:w-[calc(100%-6rem)] max-w-[1504px] mx-auto bg-white rounded-3xl flex flex-row-reverse z-50 overflow-hidden"
+        initial={{ y: 100 }}
+        whileInView={{ y: 0 }}
+        transition={{ duration: 0.5, ease: "easeOut" }}
+        viewport={{ once: true, amount: 0.2 }}
+      >
         <div className="p-6 md:p-9 lg:p-12 flex flex-col z-20 w-full">
           <div className={`${(title || headline) && "mb-12"}`}>
             {title && (
@@ -52,7 +59,7 @@ export default function Order({ blok }: IOrderFormProps) {
           </div>
           <OrderForm />
         </div>
-      </div>
+      </motion.div>
     </section>
   );
 }

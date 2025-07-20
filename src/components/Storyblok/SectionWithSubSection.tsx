@@ -1,5 +1,6 @@
 import { SbBlokData, storyblokEditable } from "@storyblok/react";
 import { StoryblokServerComponent } from "@storyblok/react/rsc";
+import { motion } from "framer-motion";
 
 interface ISectionWithSubSectionProps {
   blok: {
@@ -43,14 +44,20 @@ export default function SectionWithSubSection({
             blok={sectionBefore[0]}
           />
         )}
-        <div className={`grid ${columnClass} gap-6 mx-6 md:mx-9 lg:mx-12`}>
+        <motion.div
+          className={`grid ${columnClass} gap-6 mx-6 md:mx-9 lg:mx-12`}
+          initial={{ y: 100 }}
+          whileInView={{ y: 0 }}
+          transition={{ duration: 0.5, ease: "easeOut" }}
+          viewport={{ once: true, amount: 0.2 }}
+        >
           {columnContent.map((blok) => (
             <StoryblokServerComponent
               key={blok._uid}
               blok={{ ...blok, isInside: true }}
             />
           ))}
-        </div>
+        </motion.div>
       </div>
     </section>
   );

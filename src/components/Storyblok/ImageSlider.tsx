@@ -7,6 +7,7 @@ import { useKeenSlider } from "keen-slider/react";
 import "keen-slider/keen-slider.min.css";
 import { LucideIconNameType } from "@/types";
 import Icon from "../Icon";
+import { motion } from "framer-motion";
 
 interface ImageSliderProps {
   blok: {
@@ -55,7 +56,13 @@ export default function ImageSlider({ blok }: ImageSliderProps) {
         <div className="absolute z-20 w-full left-0 -top-12 content-[''] bg-secondary bg-color-full"></div>
       )}
 
-      <div className="w-[calc(100%-3rem)] md:w-[calc(100%-4.5rem)] lg:w-[calc(100%-6rem)] max-w-[1504px] mx-auto p-6 md:p-9 lg:p-12 bg-white rounded-3xl flex flex-col z-50">
+      <motion.div
+        className="w-[calc(100%-3rem)] md:w-[calc(100%-4.5rem)] lg:w-[calc(100%-6rem)] max-w-[1504px] mx-auto p-6 md:p-9 lg:p-12 bg-white rounded-3xl flex flex-col z-50"
+        initial={{ y: 100 }}
+        whileInView={{ y: 0 }}
+        transition={{ duration: 0.5, ease: "easeOut" }}
+        viewport={{ once: true, amount: 0.2 }}
+      >
         <div
           className={`${
             (blok.title || blok.subtitle) && "mb-6 md:mb-9"
@@ -96,7 +103,7 @@ export default function ImageSlider({ blok }: ImageSliderProps) {
             </div>
           ))}
         </div>
-      </div>
+      </motion.div>
     </section>
   );
 }

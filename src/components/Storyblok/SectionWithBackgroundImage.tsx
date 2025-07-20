@@ -1,6 +1,7 @@
 import Image from "next/image";
 
 import { storyblokEditable } from "@storyblok/react";
+import { motion } from "framer-motion";
 
 interface ISectionWithColumnsProps {
   blok: {
@@ -21,9 +22,13 @@ export default function SectionWithBackgroundImage({
   } = blok;
 
   return (
-    <section
+    <motion.section
       className="w-full flex justify-center items-center py-34 overflow-hidden relative"
       {...storyblokEditable(blok)}
+      initial={{ opacity: 0.8 }}
+      whileInView={{ opacity: 1 }}
+      transition={{ duration: 0.6, ease: "easeOut" }}
+      viewport={{ once: true, amount: 0.2 }}
     >
       <div className="absolute inset-0">
         <Image
@@ -42,6 +47,6 @@ export default function SectionWithBackgroundImage({
           </span>
         ))}
       </p>
-    </section>
+    </motion.section>
   );
 }
