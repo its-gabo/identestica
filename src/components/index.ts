@@ -1,4 +1,5 @@
 import Icon from "./Icon";
 import Navigation from "./Navigation";
+import CookieConsent from "./CookieConsent";
 
-export { Icon, Navigation };
+export { Icon, Navigation, CookieConsent };

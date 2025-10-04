@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 
-import { Navigation } from "@/components";
+import { Navigation, CookieConsent } from "@/components";
 import { StoryblokProvider } from "@/providers";
 
 import "./globals.css";
@@ -50,6 +50,7 @@ export default function RootLayout({
           <main className="relative flex flex-col items-center justify-between gap-6 md:gap-9 lg:gap-12">
             {children}
           </main>
+          <CookieConsent />
         </body>
       </html>
     </StoryblokProvider>
